@@ -1,95 +1,105 @@
 import readlinesync = require("readline-sync");
-import { ItemVenda } from "./src/Model/ItemVenda";
-import { ProdutoFisico } from "./src/Model/ProdutoFisico";
+import { colors } from "./src/util/Colors";
+import { Produto } from "./src/model/Produto";
+import { ProdutoFisico } from "./src/model/ProdutoFisico";
+
 
 export function main() {
 
-    let opcao, id, produto, produtoIndice, precoBase, estoque, quantidade: number;
-    let nome: string;
+    let opcao: number;   
 
-    let produto1 = new ProdutoFisico(541563, "Monitor Gamer", 1600, 3, 20);
-    let produto2 = new ProdutoFisico(516416, "Headset Gamer", 100, 2, 20);
-    let produto3 = new ProdutoFisico(598798, "Teclado Gamer", 80, 4, 20);
-
-    const produtos = [produto1, produto2, produto3];
+    const produtofisico: ProdutoFisico = new ProdutoFisico(1, 400, 1, "Monitor", 4, 61, 30);
+    produtofisico.visualizar();
+    produtofisico.vendaRealizada(2);
+    produtofisico.visualizar();
+    produtofisico.atualizarEstoque(4);
+    produtofisico.visualizar();
 
     while (true) {
 
-        console.log("******************************************************");
+        console.log(colors.bg.black, colors.fg.bluestrong,
+                    "****************************************************");
         console.log("*                                                    *");
         console.log("*                 Loja Eletrônicos                   *");
         console.log("*                                                    *");
         console.log("******************************************************");
         console.log("*                                                    *");
-        console.log("*            1 - Produtos                            *");
-        console.log("*            2 - Adicionar ao carrinho               *");
-        console.log("*            3 - Exibir itens no carrinho            *");
-        console.log("*            4 - Remover do carrinho                 *");
-        console.log("*            5 - Consultar valor de frete            *");
-        console.log("*            6 - Finalizar compra                    *");
+        console.log("*            1 - Cadastrar Produto                   *");
+        console.log("*            2 - Listar todos os Produtos            *");
+        console.log("*            3 - Buscar produto por id               *");
+        console.log("*            4 - Atualizar Dados do Produto          *");
+        console.log("*            5 - Retirar produto                     *");
+        console.log("*            6 - Venda efetuada                      *");
+        console.log("*            7 - Atualizar estoque                   *");                         
+        console.log("*            9 - Sair                                *");
+        console.log("*                                                    *");
         console.log("*                                                    *");
         console.log("******************************************************");
-        console.log("                                                     ");
+        console.log("                                                     ",
+        colors.reset);
 
         console.log("Entre com a opção desejada: ");
         opcao = readlinesync.questionInt("");
 
-        if (opcao == 6) {
-            console.log("\nMuito obrigado pela sua Atenção!");
+        if (opcao == 9) {
+            console.log(colors.fg.greenstrong, 
+                "\nOperações finalizas, muito obrigado pela preferência!");
+            console.log(colors.reset, "");
             process.exit(0);
         }
 
         switch (opcao) {
             case 1:
-                console.log("\n\nLista de produtos:\n\n");
-                console.log('*******************');
-                 produtos.forEach(produto => {
-                console.log(`\nNome: ${produto.nome}`);
-                console.log(`Preço: ${produto.precoBase.toFixed(2)}`);
-                console.log(`Estoque: ${produto.estoque}\n`);
-                console.log('*******************');
-                });
-
-                           
+                console.log(colors.fg.whitestrong, 
+                    "\n\nCadastrar Produto \n\n", colors.reset);
+                
                 keyPress()
                 break;
             case 2:
-                console.log("\n\nAdicionar ao carrinho:\n\n");
-                console.log("\n1- Monitor Game\n2- HeadsetGamer\n3- TecladoGamer\n\n")
-                
-                console.log("Informe o numero correspondente do produto:")
-                do{
-                produto = readlinesync.questionInt()    
-                if(produto > 0 && produto < 4){
-                break;
-                }else
-                    console.log("Opção inválida, tente outra vez");
-                }while(true);
+                console.log(colors.fg.whitestrong, 
+                    "\n\nListar todos os Produtos\n\n", colors.reset);
 
                 keyPress()
                 break;
             case 3:
-                console.log("\n\nItens adicionados no carrinho\n\n");
+                console.log(colors.fg.whitestrong, 
+                    "\n\nBuscar produto por id\n\n", colors.reset);
 
                 keyPress()
                 break;
             case 4:
-                console.log("\n\nQual item você quer remover?\n\n");
+                console.log(colors.fg.whitestrong, 
+                    "\n\nAtualizar Dados do Produto\n\n", colors.reset);
 
                 keyPress()
-                break;           
+                break;
             case 5:
-                console.log("\n\nConsulta de frete\n\n");
+                console.log(colors.fg.whitestrong, 
+                    "\n\nRetirar produto\n\n", colors.reset);
 
                 keyPress()
                 break;
             case 6:
-                console.log("\n\nPagamento\n\n");
+                console.log(colors.fg.whitestrong, 
+                    "\n\nVenda efetuada\n\n", colors.reset);
+
+                keyPress()
+                break;
+            case 7:
+                console.log(colors.fg.whitestrong, 
+                    "\n\nAtualizar estoque\n\n", colors.reset);
+
+                keyPress()
+                break;
+            case 8:
+                console.log(colors.fg.whitestrong, 
+                    "\n\nTransferência entre Contas\n\n", colors.reset);
 
                 keyPress()
                 break;
             default:
-                console.log("\nOpção Inválida!\n");
+                console.log(colors.fg.whitestrong, 
+                    "\nOpção Inválida!\n", colors.reset);
 
                 keyPress()
                 break;

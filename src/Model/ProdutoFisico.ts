@@ -1,14 +1,15 @@
-import { ItemVenda } from "./ItemVenda";
+import { Produto } from "./Produto";
 
-export class ProdutoFisico extends ItemVenda{
-    
+export class ProdutoFisico extends Produto{
     
     private _custoFrete: number;
+    private _pesoKg: number;
 
-    constructor(id: number,nome: string, precoBase: number, estoque: number, 
-        custoFrete: number){
-            super(id,nome,precoBase,estoque)
+    constructor(id: number, valor: number, tipo: number, nome: string, estoque: number, 
+        custoFrete: number, pesoKg: number){
+            super(id, valor, tipo, nome, estoque)
             this._custoFrete = custoFrete;
+            this._pesoKg = pesoKg;
             
     }
 
@@ -19,13 +20,19 @@ export class ProdutoFisico extends ItemVenda{
     public set custoFrete(custoFrete: number){
         this._custoFrete = custoFrete;
     }
-    
-    precoFinal(): number {
-        return this.precoBase + this.custoFrete;
+
+    public get pesoKg(){
+        return this._pesoKg
     }
-    
+
+    public set pesoKg(pesoKg: number){
+        this._pesoKg = pesoKg;
+    }
+ 
     visualizar(): void {
-        throw new Error("Method not implemented.");
+        super.visualizar();
+        console.log("Custo padrão do Frete: " + this._custoFrete.toFixed(2));
+        console.log("Peso do produto: " + this._pesoKg + "Kg");
     }
 
 }
