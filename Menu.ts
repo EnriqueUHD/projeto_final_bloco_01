@@ -86,7 +86,7 @@ export function main() {
                         break;
                     case 2:
                         console.log("Digite o tempo de licença do produto (em meses): ");
-                        licencaDuracao = readlinesync.question("");
+                        licencaDuracao = readlinesync.questionInt("");
 
                         produtos.cadastrar(
                             new ProdutoDigital(produtos.gerarId(), valor, tipo, nome, estoque, 
@@ -150,7 +150,7 @@ export function main() {
                             break;
                         case 2:
                             console.log("Informe a alteração no tempo da licença: ");
-                            licencaDuracao = readlinesync.question("");
+                            licencaDuracao = readlinesync.questionInt("");
 
                             produtos.atualizar(
                                 new ProdutoDigital(produtos.gerarId(), valor, tipo, nome, estoque,
