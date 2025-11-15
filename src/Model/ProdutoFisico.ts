@@ -32,7 +32,7 @@ export class ProdutoFisico extends Produto{
     visualizar(): void {
         super.visualizar();
         console.log("Custo padrão do Frete: " + this._custoFrete.toFixed(2));
-        console.log("Peso do produto: " + this._pesoKg + "Kg");
+        console.log("Peso do produto: " + this._pesoKg + " Kg");
     }
 
 }

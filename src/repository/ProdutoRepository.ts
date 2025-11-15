@@ -6,7 +6,7 @@ export interface ProdutoRepository{
 	listarTodos(): void;
 	cadastrar(produto: Produto): void;
 	atualizar(produto: Produto): void;
-	retirar(numero: number): void;
+	deletar(numero: number): void;
 	
 	vendaRealizada(numero: number, valor: number): void;
 	atualizarEstoque(numero: number, valor: number): void;
